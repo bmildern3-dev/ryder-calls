@@ -23,7 +23,7 @@ body{font-family:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",-apple-syst
 .slide.show{opacity:1}
 .slide div{position:absolute;top:0;right:0;bottom:0;left:0;background:center/contain no-repeat}
 .slide i{position:absolute;top:-40px;right:-40px;bottom:-40px;left:-40px;background:center/cover;filter:blur(24px) brightness(.8)}
-.slide.show div{animation:drift 14s linear forwards}
+.slide.show div{animation:drift 20s linear forwards}
 @keyframes drift{to{transform:scale(1.06)}}
 #empty{position:absolute;width:100%;top:32%;text-align:center;font-size:8vmin;font-weight:800}
 #buddy{position:absolute;left:4vmin;bottom:4vmin;background:#fff;border-radius:99px;padding:1.5vmin 3vmin;font-size:5vmin;font-weight:800;box-shadow:0 1vmin 0 #e58a1f}
@@ -31,21 +31,20 @@ body{font-family:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",-apple-syst
 @keyframes wave{10%,30%{transform:rotate(18deg)}20%,40%{transform:rotate(-8deg)}50%{transform:none}}
 #shade{position:absolute;top:0;right:0;bottom:0;left:0;background:#0a1438;opacity:0;pointer-events:none}
 .night #shade{opacity:.6}
-#calls{background:linear-gradient(#6ec3f0,#c9ecfb 70%);padding:5vmin;padding-top:7vmin}
+#calls{background:linear-gradient(#6ec3f0,#c9ecfb 70%);padding:5vmin;padding-top:100px}
 .night#calls{background:linear-gradient(#26356b,#5b6bab)}
-#grid{display:grid;width:100%;height:100%;grid-gap:3.5vmin;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr)}
-@media (orientation:portrait){#grid{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr)}}
+#grid{display:grid;width:100%;height:100%;grid-gap:3.5vmin}
 .tile{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;padding:1.6vmin;border-radius:6vmin;background:var(--c);box-shadow:0 1.4vmin 0 rgba(0,0,0,.2);text-decoration:none;color:inherit;border:0;font:inherit}
 .tile.tap{animation:pop .5s ease-out}
 @keyframes pop{35%{transform:scale(1.09) rotate(-3deg)}65%{transform:scale(.97) rotate(2deg)}}
 .pic{flex:1;min-height:0;border-radius:4.6vmin;background:rgba(255,255,255,.75) center 30%/cover;display:flex;align-items:center;justify-content:center;font-size:14vmin}
 .name{font-size:5vmin;font-weight:800;padding-top:1vmin;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+#grid.many .name{font-size:2.9vmin}#grid.many .pic{font-size:9vmin}#grid.many .sky,#grid.many .badge{font-size:4vmin}
 .badge{position:absolute;top:-1vmin;left:-1vmin;font-size:8vmin;line-height:1;background:#fff;border-radius:50%;padding:1.2vmin}
 .sky{position:absolute;top:2.4vmin;right:2.4vmin;font-size:5vmin}
 @media (prefers-reduced-motion:reduce){.tile.tap,#buddy b,.slide.show div{animation:none}}
-#corner{position:fixed;top:0;right:0;width:90px;height:90px;border:0;background:none;padding:0;touch-action:none;z-index:5}
-#corner span{position:absolute;top:28px;right:24px;width:14px;height:14px;border-radius:50%;background:#fff;opacity:.6;transition:transform 3s linear}
-#corner.hold span{transform:scale(3)}
+#corner{position:fixed;top:14px;right:14px;width:68px;height:68px;border-radius:50%;border:3px solid #14699f;background:#fff;padding:0;touch-action:none;z-index:5;font-size:34px;line-height:1;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+#corner.hold{background:#14699f;transition:background 1.2s linear;transform:scale(1.2)}
 #setup,#gate{background:#f4f9fc;overflow:auto;-webkit-overflow-scrolling:touch;padding:48px 20px;z-index:9}
 .wrap{max-width:560px;margin:0 auto}
 h1{font-size:26px;margin:0 0 6px}h2{font-size:21px;margin:30px 0 8px}p{font-size:16px;line-height:1.4;margin:0 0 14px}
@@ -59,6 +58,7 @@ summary{font-size:19px;font-weight:800;padding:14px 0}
 .msg{color:#a81d1d;font-weight:700;min-height:22px}
 #warn{background:#fff1cc;border-radius:12px;padding:14px}
 #thumbs div{display:inline-block;width:86px;height:86px;margin:0 8px 8px 0;border-radius:10px;background:center/cover;position:relative}
+#thumbs .move{top:auto;right:auto;bottom:-6px;left:-6px;background:#14699f}
 #thumbs button{position:absolute;top:-6px;right:-6px;width:28px;height:28px;border-radius:50%;border:0;background:#a81d1d;color:#fff;font-size:16px;font-weight:800;padding:0}
 [hidden]{display:none!important}
 </style>
@@ -71,7 +71,7 @@ summary{font-size:19px;font-weight:800;padding:14px 0}
   <div id="buddy"><b id="hand">&#128075;</b> Tap me!</div>
 </section>
 <section id="calls" class="full"><div id="grid"></div></section>
-<button id="corner" aria-label="Grown-ups: hold for 3 seconds"><span></span></button>
+<button id="corner" aria-label="Grown-ups: hold to open settings">&#9881;&#65039;</button>
 
 <section id="gate" class="full"><form class="wrap" id="gateform" novalidate>
   <h1>Grown-ups only</h1>
@@ -87,10 +87,14 @@ summary{font-size:19px;font-weight:800;padding:14px 0}
   <p id="warn" hidden>You're in Safari. Open the Home Screen icon <b>before</b> filling this in. The two don't share what you save.</p>
   <h2>Family</h2>
   <div id="people"></div>
+  <button class="btn" type="button" id="add">+ Add a person</button>
   <h2>Picture frame photos</h2>
   <p>These cycle on the screen while nobody is calling.</p>
+  <p>Use the arrow to move a photo earlier.</p>
   <div id="thumbs"></div>
   <label>Add photos<input id="album" type="file" accept="image/*" multiple></label>
+  <label>Each photo stays for<select id="seconds"><option value="5">5 seconds</option><option value="10">10 seconds</option><option value="30">30 seconds</option><option value="60">1 minute</option><option value="300">5 minutes</option></select></label>
+  <label>After the last tap, go back to photos in<select id="back"><option value="30">30 seconds</option><option value="60">1 minute</option><option value="180">3 minutes</option><option value="300">5 minutes</option></select></label>
   <h2>Good times to call</h2>
   <p>Outside these hours the screen shows a moon and dims.</p>
   <label>From<input id="from" type="time"></label>
@@ -101,6 +105,7 @@ summary{font-size:19px;font-weight:800;padding:14px 0}
   <div class="msg" id="err" role="alert"></div>
   <button class="btn go" type="submit">Save</button>
   <button class="btn" type="button" id="cancel">Close without saving</button>
+  <p>Version 3</p>
 </form></section>
 
 <script>
@@ -109,14 +114,17 @@ summary{font-size:19px;font-weight:800;padding:14px 0}
 var $=function(i){return document.getElementById(i)};
 var LOOK=[['#ffd166','🦁'],['#ff9f8a','🐻'],['#c7a6ff','🐰'],['#8ee3a8','🐸'],['#ffa6d5','🦋']];
 var NAMES=['Nana','Papa','Aunt Christy','Aunt Jen','GG'];
+var ANIMALS=['🦁','🐻','🐰','🐸','🦋','🐶','🐱','🐼','🦊','🐢','🐘','🐝','🦖'];
+function upgrade(d){d.people.forEach(function(p,i){if(p.animal===undefined)p.animal=LOOK[i%5][1];if(!p.color)p.color=LOOK[i%5][0]});
+  d.seconds=d.seconds||10;d.back=d.back||60;return d}
 function fresh(){return {people:NAMES.map(function(n){return {name:n,to:'',photo:'',voice:''}}),album:[],from:'08:00',to:'18:30',block:false,pin:''}}
-var data=fresh(), db=null, draft=null;
+var data=upgrade(fresh()), db=null, draft=null;
 
 function openDB(done){
   try{var r=indexedDB.open('callfamily',1);
     r.onupgradeneeded=function(){r.result.createObjectStore('s')};
     r.onsuccess=function(){db=r.result;var g=db.transaction('s').objectStore('s').get('data');
-      g.onsuccess=function(){if(g.result)data=g.result;done()};g.onerror=done};
+      g.onsuccess=function(){if(g.result)data=upgrade(g.result);done()};g.onerror=done};
     r.onerror=done;
   }catch(e){done()}
 }
@@ -152,13 +160,13 @@ function drawCalls(){
   var g=$('grid'),n=night();g.textContent='';
   $('calls').classList.toggle('night',n);
   data.people.forEach(function(p,i){
-    var a=el('a','tile');a.style.setProperty('--c',LOOK[i][0]);
+    var a=el('a','tile');a.style.setProperty('--c',p.color);
     var blocked=n&&data.block;
     a.href=(p.to&&!blocked)?'facetime://'+p.to:'#';
     a.setAttribute('aria-label',p.name);
-    var pic=el('div','pic',p.photo?'':LOOK[i][1]);if(p.photo)pic.style.backgroundImage='url('+p.photo+')';
+    var pic=el('div','pic',p.photo?'':(p.animal||'🙂'));if(p.photo)pic.style.backgroundImage='url('+p.photo+')';
     a.appendChild(pic);a.appendChild(el('div','name',p.name));
-    if(p.photo)a.appendChild(el('span','badge',LOOK[i][1]));
+    if(p.photo&&p.animal)a.appendChild(el('span','badge',p.animal));
     a.appendChild(el('span','sky',n?'🌙':'☀️'));
     a.addEventListener('click',function(e){
       a.classList.remove('tap');void a.offsetWidth;a.classList.add('tap');
@@ -170,8 +178,11 @@ function drawCalls(){
   });
   var h=el('button','tile');h.type='button';h.style.setProperty('--c','#8fd8ff');
   h.appendChild(el('div','pic','🖼️'));h.appendChild(el('div','name','Pictures'));
-  h.addEventListener('click',showFrame);g.appendChild(h);
+  h.addEventListener('click',showFrame);g.appendChild(h);layout();
 }
+function layout(){var n=data.people.length+1,wide=window.innerWidth>window.innerHeight,c=Math.min(n,Math.ceil(Math.sqrt(n*(wide?1.5:1/1.5)))),r=Math.ceil(n/c),g=$('grid');
+  g.classList.toggle('many',n>6);g.style.gridTemplateColumns='repeat('+c+',1fr)';g.style.gridTemplateRows='repeat('+r+',1fr)'}
+window.addEventListener('resize',layout);
 
 var order=0,layer=0,slideTimer,idleTimer;
 function pictures(){return data.album.length?data.album:data.people.map(function(p){return p.photo}).filter(Boolean)}
@@ -185,8 +196,8 @@ function nextSlide(){
 }
 function mood(){var n=night();$('frame').classList.toggle('night',n);$('hand').textContent=n?'😴':'👋'}
 function only(id){['frame','calls','gate','setup'].forEach(function(x){$(x).classList.toggle('on',x===id)});$('corner').hidden=(id==='gate'||id==='setup')}
-function showFrame(){clearTimeout(idleTimer);clearInterval(slideTimer);only('frame');mood();nextSlide();slideTimer=setInterval(function(){mood();nextSlide()},10000)}
-function idle(){clearTimeout(idleTimer);idleTimer=setTimeout(showFrame,60000)}
+function showFrame(){clearTimeout(idleTimer);clearInterval(slideTimer);only('frame');mood();nextSlide();slideTimer=setInterval(function(){mood();nextSlide()},data.seconds*1000)}
+function idle(){clearTimeout(idleTimer);idleTimer=setTimeout(showFrame,data.back*1000)}
 function showCalls(){clearInterval(slideTimer);drawCalls();only('calls');idle()}
 var woke=0;
 $('frame').addEventListener('click',function(){woke=Date.now();showCalls();keepAwake()});
@@ -200,7 +211,7 @@ function keepAwake(){try{if(navigator.wakeLock)navigator.wakeLock.request('scree
 
 /* Grown-up corner */
 var holdTimer,c=$('corner');
-function down(e){e.preventDefault();clearTimeout(holdTimer);c.className='hold';holdTimer=setTimeout(function(){c.className='';grown()},3000)}
+function down(e){e.preventDefault();clearTimeout(holdTimer);c.className='hold';holdTimer=setTimeout(function(){c.className='';grown()},1200)}
 function up(){clearTimeout(holdTimer);c.className=''}
 c.addEventListener('touchstart',down,{passive:false});c.addEventListener('mousedown',down);
 ['touchend','touchcancel','mouseup','mouseleave'].forEach(function(n){c.addEventListener(n,up)});
@@ -259,32 +270,51 @@ function field(box,label,attrs){var l=el('label',null,label),i=el('input');for(v
 function drawPeople(){
   var box=$('people');box.textContent='';
   draft.people.forEach(function(p,i){
-    var d=el('details'),s=el('summary');d.appendChild(s);
-    function title(){s.textContent=LOOK[i][1]+' '+p.name+(p.to?' ✓':' (needs a number)')}title();
+    var d=el('details'),s=el('summary');d.appendChild(s);d.open=(p===openP);
+    function title(){s.textContent=(p.animal?p.animal+' ':'')+(p.name||'New person')+(p.to?' ✓':' (needs a number)')}title();
     var nm=field(d,'Name',{type:'text',maxlength:'20',autocomplete:'off'});nm.value=p.name;
     nm.addEventListener('input',function(){p.name=nm.value;title()});
     var to=field(d,'FaceTime number or email',{type:'text',inputmode:'email',autocomplete:'off',autocapitalize:'off',autocorrect:'off',spellcheck:'false'});to.value=p.to;
     to.addEventListener('input',function(){p.to=to.value;title()});
+    var al=el('label',null,'Animal buddy (shows on their square)'),sel=el('select');
+    [''].concat(ANIMALS).forEach(function(a){var o=el('option',null,a||'None');o.value=a;sel.appendChild(o)});sel.value=p.animal;
+    sel.addEventListener('change',function(){p.animal=sel.value;title()});al.appendChild(sel);d.appendChild(al);
     var ph=field(d,p.photo?'Change photo':'Photo',{type:'file',accept:'image/*'});
     ph.addEventListener('change',function(){if(ph.files[0])shrink(ph.files[0],700,true,function(u){p.photo=u})});
     var status=el('p',null,p.voice?'A hello is saved.':'No hello yet. Try: "Hi Buddy, it\'s me! Tap the button to call."');
     var r=el('button','btn','Record hello');r.type='button';r.addEventListener('click',function(){record(p,r,status)});
     var pl=el('button','btn','Play');pl.type='button';pl.addEventListener('click',function(){say(p)});
-    d.appendChild(r);d.appendChild(pl);d.appendChild(status);box.appendChild(d);
+    d.appendChild(r);d.appendChild(pl);d.appendChild(status);
+    var file=field(d,'Or use a recording they sent you',{type:'file',accept:'audio/*,.m4a,.mp3,.wav'});
+    file.addEventListener('change',function(){var f=file.files[0];if(!f)return;
+      if(f.size>3e6){status.textContent='That recording is too big. Keep it short.';return}
+      var rd=new FileReader();rd.onload=function(){p.voice=String(rd.result).replace(/^data:[^;,]*/,'data:'+(f.type||'audio/mp4'));status.textContent='Added. Tap Play to check it.'};rd.readAsDataURL(f)});
+    var rm=el('button','btn','Remove '+(p.name||'this person')),sure=false;rm.type='button';
+    rm.addEventListener('click',function(){if(!sure){sure=true;rm.textContent='Tap again to remove';return}stopRec();draft.people.splice(draft.people.indexOf(p),1);drawPeople()});
+    d.appendChild(rm);box.appendChild(d);
   });
 }
+var openP=null;
+$('add').addEventListener('click',function(){
+  if(draft.people.length>=11){$('err').textContent='11 people is the most that fit.';return}
+  var n=draft.people.length;openP={name:'',to:'',photo:'',voice:'',animal:ANIMALS[n%ANIMALS.length],color:LOOK[n%5][0]};
+  draft.people.push(openP);drawPeople();openP=null;
+});
 function drawThumbs(){
   var t=$('thumbs');t.textContent='';
   draft.album.forEach(function(src,i){
     var d=el('div'),x=el('button',null,'×');d.style.backgroundImage='url('+src+')';x.type='button';x.setAttribute('aria-label','Remove photo');
-    x.addEventListener('click',function(){draft.album.splice(i,1);drawThumbs()});d.appendChild(x);t.appendChild(d);
+    x.addEventListener('click',function(){draft.album.splice(i,1);drawThumbs()});d.appendChild(x);
+    if(i){var m=el('button','move','←');m.type='button';m.setAttribute('aria-label','Move earlier');
+      m.addEventListener('click',function(){draft.album.splice(i-1,0,draft.album.splice(i,1)[0]);drawThumbs()});d.appendChild(m)}
+    t.appendChild(d);
   });
 }
 function openSetup(){
   clearTimeout(idleTimer);clearInterval(slideTimer);
   draft=JSON.parse(JSON.stringify(data));
   drawPeople();drawThumbs();
-  $('from').value=draft.from;$('to').value=draft.to;$('block').checked=draft.block;$('pin').value=draft.pin;$('album').value='';$('err').textContent='';
+  $('seconds').value=draft.seconds;$('back').value=draft.back;$('from').value=draft.from;$('to').value=draft.to;$('block').checked=draft.block;$('pin').value=draft.pin;$('album').value='';$('err').textContent='';
   $('warn').hidden=!!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
   only('setup');$('setup').scrollTop=0;
 }
@@ -300,11 +330,11 @@ $('form').addEventListener('submit',function(e){
   e.preventDefault();if(busy||!draft)return;
   if(rec&&rec.state==='recording'){$('err').textContent='Tap Stop on the recording first.';return}
   for(var i=0;i<draft.people.length;i++){
-    var p=draft.people[i];p.name=p.name.trim()||NAMES[i];
+    var p=draft.people[i];p.name=p.name.trim()||'Family';
     if(p.to.trim()){var t=clean(p.to);if(!t){$('err').textContent='Check the number or email for '+p.name+'.';return}p.to=t}else p.to='';
   }
   var pin=$('pin').value;if(pin&&!/^\d{4}$/.test(pin)){$('err').textContent='The PIN needs 4 numbers.';return}
-  draft.pin=pin;draft.from=$('from').value||'08:00';draft.to=$('to').value||'18:30';draft.block=$('block').checked;
+  draft.pin=pin;draft.seconds=+$('seconds').value;draft.back=+$('back').value;draft.from=$('from').value||'08:00';draft.to=$('to').value||'18:30';draft.block=$('block').checked;
   store(draft,function(){data=draft;draft=null;document.activeElement.blur();window.scrollTo(0,0);showFrame()},
     function(){$('err').textContent="This iPad wouldn't save it. It may be low on space."});
 });
