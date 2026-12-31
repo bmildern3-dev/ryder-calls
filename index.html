@@ -2,9 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Call Family</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Call Family">
@@ -13,138 +15,302 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden}
-body{font-family:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",-apple-system,sans-serif;color:#17324d;
-  background:#8fd3f4;background:linear-gradient(#6ec3f0,#c9ecfb 70%);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.hill{position:fixed;left:-20%;width:140%;height:46vh;border-radius:50%;bottom:-26vh;background:#6cc26a}
-.hill.b{left:30%;width:110%;bottom:-23vh;background:#8ad67c}
-#home{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center}
-#tile{display:block;width:62vmin;padding:2.2vmin;background:#fff;border-radius:9vmin;text-align:center;text-decoration:none;color:inherit;
-  box-shadow:0 1.6vmin 0 #e58a1f,0 3vmin 5vmin rgba(20,60,90,.25);animation:bob 4s ease-in-out infinite}
-#tile.tap{animation:pop .35s ease-out}
-#face{width:100%;padding-top:100%;border-radius:7vmin;background:#ffd166 center/cover no-repeat;position:relative;overflow:hidden}
-#face svg{position:absolute;top:0;left:0;width:100%;height:100%}
-#name{font-size:7vmin;font-weight:800;line-height:1.1;padding:2vmin 1vmin 1vmin;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@keyframes bob{50%{transform:translateY(-1.4vmin)}}
-@keyframes pop{40%{transform:scale(1.08) rotate(-2deg)}}
-@media (prefers-reduced-motion:reduce){#tile,#tile.tap{animation:none}}
-#corner{position:fixed;top:0;right:0;width:110px;height:110px;border:0;background:none;padding:0;touch-action:none}
-#corner span{position:absolute;top:38px;right:28px;width:16px;height:16px;border-radius:50%;background:#fff;opacity:.6;transition:transform 3s linear}
+body{font-family:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",-apple-system,sans-serif;color:#17324d;background:#8fd3f4;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.full{position:fixed;top:0;right:0;bottom:0;left:0;display:none}
+.full.on{display:block}
+#frame{background:linear-gradient(#6ec3f0,#c9ecfb 70%);overflow:hidden}
+.slide{position:absolute;top:0;right:0;bottom:0;left:0;opacity:0;transition:opacity 2s}
+.slide.show{opacity:1}
+.slide div{position:absolute;top:0;right:0;bottom:0;left:0;background:center/contain no-repeat}
+.slide i{position:absolute;top:-40px;right:-40px;bottom:-40px;left:-40px;background:center/cover;filter:blur(24px) brightness(.8)}
+.slide.show div{animation:drift 14s linear forwards}
+@keyframes drift{to{transform:scale(1.06)}}
+#empty{position:absolute;width:100%;top:32%;text-align:center;font-size:8vmin;font-weight:800}
+#buddy{position:absolute;left:4vmin;bottom:4vmin;background:#fff;border-radius:99px;padding:1.5vmin 3vmin;font-size:5vmin;font-weight:800;box-shadow:0 1vmin 0 #e58a1f}
+#buddy b{display:inline-block;font-size:8vmin;vertical-align:middle;animation:wave 2.5s ease-in-out infinite;transform-origin:70% 80%}
+@keyframes wave{10%,30%{transform:rotate(18deg)}20%,40%{transform:rotate(-8deg)}50%{transform:none}}
+#shade{position:absolute;top:0;right:0;bottom:0;left:0;background:#0a1438;opacity:0;pointer-events:none}
+.night #shade{opacity:.6}
+#calls{background:linear-gradient(#6ec3f0,#c9ecfb 70%);padding:5vmin;padding-top:7vmin}
+.night#calls{background:linear-gradient(#26356b,#5b6bab)}
+#grid{display:grid;width:100%;height:100%;grid-gap:3.5vmin;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr)}
+@media (orientation:portrait){#grid{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr)}}
+.tile{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;padding:1.6vmin;border-radius:6vmin;background:var(--c);box-shadow:0 1.4vmin 0 rgba(0,0,0,.2);text-decoration:none;color:inherit;border:0;font:inherit}
+.tile.tap{animation:pop .5s ease-out}
+@keyframes pop{35%{transform:scale(1.09) rotate(-3deg)}65%{transform:scale(.97) rotate(2deg)}}
+.pic{flex:1;min-height:0;border-radius:4.6vmin;background:rgba(255,255,255,.75) center 30%/cover;display:flex;align-items:center;justify-content:center;font-size:14vmin}
+.name{font-size:5vmin;font-weight:800;padding-top:1vmin;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+.badge{position:absolute;top:-1vmin;left:-1vmin;font-size:8vmin;line-height:1;background:#fff;border-radius:50%;padding:1.2vmin}
+.sky{position:absolute;top:2.4vmin;right:2.4vmin;font-size:5vmin}
+@media (prefers-reduced-motion:reduce){.tile.tap,#buddy b,.slide.show div{animation:none}}
+#corner{position:fixed;top:0;right:0;width:90px;height:90px;border:0;background:none;padding:0;touch-action:none;z-index:5}
+#corner span{position:absolute;top:28px;right:24px;width:14px;height:14px;border-radius:50%;background:#fff;opacity:.6;transition:transform 3s linear}
 #corner.hold span{transform:scale(3)}
-#setup{position:fixed;top:0;right:0;bottom:0;left:0;background:#f4f9fc;overflow:auto;-webkit-overflow-scrolling:touch;display:none;padding:48px 24px}
-#setup.on{display:block}
-form{max-width:480px;margin:0 auto}
-h1{font-size:28px;margin:0 0 6px}p{font-size:17px;line-height:1.4;margin:0 0 20px}
-label{display:block;font-size:17px;font-weight:700;margin:0 0 18px}
-input{display:block;width:100%;font:inherit;font-weight:400;font-size:19px;margin-top:6px;padding:13px;border:2px solid #9bb6c9;border-radius:12px;background:#fff;color:inherit;-webkit-user-select:text;user-select:text}
-button.go{width:100%;font:inherit;font-size:20px;font-weight:800;color:#fff;background:#14699f;border:0;border-radius:14px;padding:16px}
-#err{color:#a81d1d;font-weight:700;min-height:24px;margin:12px 0}
-.box{border-top:2px solid #d3e1ea;margin-top:12px;padding-top:20px}
-.box a{display:block;font-size:18px;font-weight:700;color:#14699f;padding:12px 0}
+#setup,#gate{background:#f4f9fc;overflow:auto;-webkit-overflow-scrolling:touch;padding:48px 20px;z-index:9}
+.wrap{max-width:560px;margin:0 auto}
+h1{font-size:26px;margin:0 0 6px}h2{font-size:21px;margin:30px 0 8px}p{font-size:16px;line-height:1.4;margin:0 0 14px}
+label{display:block;font-size:16px;font-weight:700;margin:0 0 12px}
+input,select{display:block;width:100%;font:inherit;font-weight:400;font-size:18px;margin-top:5px;padding:11px;border:2px solid #9bb6c9;border-radius:12px;background:#fff;color:#17324d;-webkit-user-select:text;user-select:text}
+input[type=checkbox]{display:inline;width:22px;height:22px;margin:0 8px 0 0;vertical-align:middle}
+details{background:#fff;border:2px solid #d3e1ea;border-radius:14px;padding:0 14px;margin-bottom:10px}
+summary{font-size:19px;font-weight:800;padding:14px 0}
+.btn{font:inherit;font-size:17px;font-weight:800;color:#14699f;background:#e3f0f8;border:0;border-radius:12px;padding:12px 16px;margin:0 8px 12px 0}
+.btn.go{display:block;width:100%;color:#fff;background:#14699f;font-size:20px;padding:16px;margin-top:24px}
+.msg{color:#a81d1d;font-weight:700;min-height:22px}
 #warn{background:#fff1cc;border-radius:12px;padding:14px}
+#thumbs div{display:inline-block;width:86px;height:86px;margin:0 8px 8px 0;border-radius:10px;background:center/cover;position:relative}
+#thumbs button{position:absolute;top:-6px;right:-6px;width:28px;height:28px;border-radius:50%;border:0;background:#a81d1d;color:#fff;font-size:16px;font-weight:800;padding:0}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
-<div class="hill"></div><div class="hill b"></div>
-<main id="home">
-  <a id="tile" href="#"><div id="face"><svg id="blank" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="30" fill="#fff"/><circle cx="40" cy="45" r="4" fill="#17324d"/><circle cx="60" cy="45" r="4" fill="#17324d"/><path d="M37 57q13 14 26 0" fill="none" stroke="#17324d" stroke-width="4" stroke-linecap="round"/></svg></div><div id="name">Set me up</div></a>
-</main>
+<section id="frame" class="full on">
+  <div class="slide"></div><div class="slide"></div>
+  <div id="empty">Hi Ryder! &#127880;</div>
+  <div id="shade"></div>
+  <div id="buddy"><b id="hand">&#128075;</b> Tap me!</div>
+</section>
+<section id="calls" class="full"><div id="grid"></div></section>
 <button id="corner" aria-label="Grown-ups: hold for 3 seconds"><span></span></button>
 
-<section id="setup"><form id="form" novalidate>
+<section id="gate" class="full"><form class="wrap" id="gateform" novalidate>
+  <h1>Grown-ups only</h1>
+  <label>PIN<input id="gatepin" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+  <div class="msg" id="gateerr" role="alert"></div>
+  <button class="btn go" type="submit">Open</button>
+  <button class="btn" type="button" id="gatecancel">Cancel</button>
+</form></section>
+
+<section id="setup" class="full"><form class="wrap" id="form" novalidate>
   <h1>Grown-up setup</h1>
-  <p>This is saved only on this iPad.</p>
-  <p id="warn" hidden>You're in Safari. Add this page to the Home Screen and open it from there <b>before</b> filling this in. The Home Screen app doesn't share what you type here.</p>
-  <label>Photo<input id="photo" type="file" accept="image/*"></label>
-  <label>Name<input id="who" type="text" maxlength="20" autocomplete="off"></label>
-  <label>FaceTime number or email<input id="num" type="text" inputmode="email" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
-  <div id="err" role="alert"></div>
-  <button class="go" type="submit">Save</button>
-  <div class="box" id="tests" hidden>
-    <h1>If the square doesn't call</h1>
-    <p>Try these other ways and note which one works.</p>
-    <a id="t1">Way 2: short FaceTime link</a>
-    <a id="t2">Way 3: FaceTime audio</a>
-    <p id="last"></p>
-  </div>
+  <p>Everything here is saved only on this iPad. Tap <b>Save</b> at the bottom when you're done.</p>
+  <p id="warn" hidden>You're in Safari. Open the Home Screen icon <b>before</b> filling this in. The two don't share what you save.</p>
+  <h2>Family</h2>
+  <div id="people"></div>
+  <h2>Picture frame photos</h2>
+  <p>These cycle on the screen while nobody is calling.</p>
+  <div id="thumbs"></div>
+  <label>Add photos<input id="album" type="file" accept="image/*" multiple></label>
+  <h2>Good times to call</h2>
+  <p>Outside these hours the screen shows a moon and dims.</p>
+  <label>From<input id="from" type="time"></label>
+  <label>To<input id="to" type="time"></label>
+  <label><input id="block" type="checkbox">Also stop calls outside these hours</label>
+  <h2>Grown-up PIN</h2>
+  <label>4 numbers (leave empty for no PIN)<input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+  <div class="msg" id="err" role="alert"></div>
+  <button class="btn go" type="submit">Save</button>
+  <button class="btn" type="button" id="cancel">Close without saving</button>
 </form></section>
 
 <script>
 (function(){
-  var KEY='callfamily.v1', $=function(i){return document.getElementById(i)};
-  var data={}, newPhoto=null, busy=false;
-  try{data=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+'use strict';
+var $=function(i){return document.getElementById(i)};
+var LOOK=[['#ffd166','🦁'],['#ff9f8a','🐻'],['#c7a6ff','🐰'],['#8ee3a8','🐸'],['#ffa6d5','🦋']];
+var NAMES=['Nana','Papa','Aunt Christy','Aunt Jen','GG'];
+function fresh(){return {people:NAMES.map(function(n){return {name:n,to:'',photo:'',voice:''}}),album:[],from:'08:00',to:'18:30',block:false,pin:''}}
+var data=fresh(), db=null, draft=null;
 
-  // Returns a dialable address, or '' if it doesn't look like one.
-  function clean(v){
-    v=v.trim();
-    if(v.indexOf('@')>0) return /^[^\s@\/?#]+@[^\s@\/?#]+\.[^\s@\/?#]+$/.test(v)?v:'';
-    var plus=v.charAt(0)==='+', d=v.replace(/\D/g,'');
-    if(plus) return d.length>=8?'+'+d:'';
-    if(d.length===10) return '+1'+d;
-    if(d.length===11&&d.charAt(0)==='1') return '+'+d;
-    return '';
-  }
-  function draw(){
-    $('name').textContent=data.name||'Set me up';
-    $('face').style.backgroundImage=data.photo?'url('+data.photo+')':'';
-    $('blank').style.display=data.photo?'none':'';
-    $('tile').href=data.to?'facetime://'+data.to:'#';
-    $('tile').setAttribute('aria-label',data.to?'FaceTime '+data.name:'Set me up');
-    $('tests').hidden=!data.to;
-    if(data.to){$('t1').href='facetime:'+data.to;$('t2').href='facetime-audio://'+data.to}
-  }
-  function open(){
-    $('who').value=data.name||'';$('num').value=data.to||'';$('photo').value='';newPhoto=null;$('err').textContent='';
-    $('warn').hidden=!!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
-    $('setup').className='on';
-  }
+function openDB(done){
+  try{var r=indexedDB.open('callfamily',1);
+    r.onupgradeneeded=function(){r.result.createObjectStore('s')};
+    r.onsuccess=function(){db=r.result;var g=db.transaction('s').objectStore('s').get('data');
+      g.onsuccess=function(){if(g.result)data=g.result;done()};g.onerror=done};
+    r.onerror=done;
+  }catch(e){done()}
+}
+function store(d,ok,bad){
+  if(!db){bad();return}
+  try{var t=db.transaction('s','readwrite');t.objectStore('s').put(d,'data');t.oncomplete=ok;t.onerror=t.onabort=bad}catch(e){bad()}
+}
 
-  $('tile').addEventListener('click',function(e){
-    if(!data.to){e.preventDefault();open();return}
-    var t=$('tile');t.className='';void t.offsetWidth;t.className='tap';
-    watch();
+function clean(v){
+  v=v.trim();
+  if(v.indexOf('@')>0) return /^[^\s@\/?#]+@[^\s@\/?#]+\.[^\s@\/?#]+$/.test(v)?v:'';
+  var plus=v.charAt(0)==='+', d=v.replace(/\D/g,'');
+  if(plus) return d.length>=8?'+'+d:'';
+  if(d.length===10) return '+1'+d;
+  if(d.length===11&&d.charAt(0)==='1') return '+'+d;
+  return '';
+}
+function mins(t){var a=t.split(':');return a[0]*60+ +a[1]}
+function night(){var n=new Date(),m=n.getHours()*60+n.getMinutes(),a=mins(data.from),b=mins(data.to);
+  return a<=b?(m<a||m>=b):(m<a&&m>=b)}
+
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+
+var player=new Audio();
+function say(p){
+  try{
+    if(p.voice){player.src=p.voice;var r=player.play();if(r&&r.catch)r.catch(function(){})}
+    else if(window.speechSynthesis){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance('Calling '+p.name+'!'))}
+  }catch(e){}
+}
+
+function drawCalls(){
+  var g=$('grid'),n=night();g.textContent='';
+  $('calls').classList.toggle('night',n);
+  data.people.forEach(function(p,i){
+    var a=el('a','tile');a.style.setProperty('--c',LOOK[i][0]);
+    var blocked=n&&data.block;
+    a.href=(p.to&&!blocked)?'facetime://'+p.to:'#';
+    a.setAttribute('aria-label',p.name);
+    var pic=el('div','pic',p.photo?'':LOOK[i][1]);if(p.photo)pic.style.backgroundImage='url('+p.photo+')';
+    a.appendChild(pic);a.appendChild(el('div','name',p.name));
+    if(p.photo)a.appendChild(el('span','badge',LOOK[i][1]));
+    a.appendChild(el('span','sky',n?'🌙':'☀️'));
+    a.addEventListener('click',function(e){
+      a.classList.remove('tap');void a.offsetWidth;a.classList.add('tap');
+      if(blocked){e.preventDefault();say({name:p.name+' is sleeping. Try tomorrow',voice:''});return}
+      if(!p.to){e.preventDefault();return}
+      say(p);
+    });
+    g.appendChild(a);
   });
-  $('t1').addEventListener('click',watch);$('t2').addEventListener('click',watch);
+  var h=el('button','tile');h.type='button';h.style.setProperty('--c','#8fd8ff');
+  h.appendChild(el('div','pic','🖼️'));h.appendChild(el('div','name','Pictures'));
+  h.addEventListener('click',showFrame);g.appendChild(h);
+}
 
-  // Notes whether the iPad left this page after a tap, to help testing.
-  function watch(){
-    $('last').textContent='Last tap: the iPad stayed on this page.';
-    function left(){$('last').textContent='Last tap: the iPad switched away or showed a message.'}
-    window.addEventListener('blur',left);document.addEventListener('visibilitychange',left);
-    setTimeout(function(){window.removeEventListener('blur',left);document.removeEventListener('visibilitychange',left)},5000);
-  }
+var order=0,layer=0,slideTimer,idleTimer;
+function pictures(){return data.album.length?data.album:data.people.map(function(p){return p.photo}).filter(Boolean)}
+function nextSlide(){
+  var list=pictures(),s=document.querySelectorAll('.slide');
+  $('empty').hidden=list.length>0;
+  if(!list.length){s[0].classList.remove('show');s[1].classList.remove('show');return}
+  var src='url('+list[order++%list.length]+')';layer=1-layer;
+  var on=s[layer];on.textContent='';var bg=el('i'),fg=el('div');bg.style.backgroundImage=src;fg.style.backgroundImage=src;
+  on.appendChild(bg);on.appendChild(fg);on.classList.add('show');s[1-layer].classList.remove('show');
+}
+function mood(){var n=night();$('frame').classList.toggle('night',n);$('hand').textContent=n?'😴':'👋'}
+function only(id){['frame','calls','gate','setup'].forEach(function(x){$(x).classList.toggle('on',x===id)});$('corner').hidden=(id==='gate'||id==='setup')}
+function showFrame(){clearTimeout(idleTimer);clearInterval(slideTimer);only('frame');mood();nextSlide();slideTimer=setInterval(function(){mood();nextSlide()},10000)}
+function idle(){clearTimeout(idleTimer);idleTimer=setTimeout(showFrame,60000)}
+function showCalls(){clearInterval(slideTimer);drawCalls();only('calls');idle()}
+var woke=0;
+$('frame').addEventListener('click',function(){woke=Date.now();showCalls();keepAwake()});
+/* The tap that wakes the screen must never also place a call. */
+$('calls').addEventListener('click',function(e){if(Date.now()-woke<600){e.preventDefault();e.stopPropagation()}else idle()},true);
+document.addEventListener('visibilitychange',function(){
+  if(document.visibilityState!=='visible')return;
+  keepAwake();if($('calls').classList.contains('on')){drawCalls();idle()}else if($('frame').classList.contains('on'))showFrame();
+});
+function keepAwake(){try{if(navigator.wakeLock)navigator.wakeLock.request('screen').catch(function(){})}catch(e){}}
 
-  var timer, c=$('corner');
-  function down(e){e.preventDefault();clearTimeout(timer);c.className='hold';timer=setTimeout(function(){c.className='';open()},3000)}
-  function up(){clearTimeout(timer);c.className=''}
-  c.addEventListener('touchstart',down,{passive:false});c.addEventListener('mousedown',down);
-  ['touchend','touchcancel','mouseup','mouseleave'].forEach(function(n){c.addEventListener(n,up)});
-  document.addEventListener('contextmenu',function(e){e.preventDefault()});
+/* Grown-up corner */
+var holdTimer,c=$('corner');
+function down(e){e.preventDefault();clearTimeout(holdTimer);c.className='hold';holdTimer=setTimeout(function(){c.className='';grown()},3000)}
+function up(){clearTimeout(holdTimer);c.className=''}
+c.addEventListener('touchstart',down,{passive:false});c.addEventListener('mousedown',down);
+['touchend','touchcancel','mouseup','mouseleave'].forEach(function(n){c.addEventListener(n,up)});
+document.addEventListener('contextmenu',function(e){e.preventDefault()});
+function grown(){
+  clearTimeout(idleTimer);clearInterval(slideTimer);
+  if(!data.pin){openSetup();return}
+  $('gatepin').value='';$('gateerr').textContent='';only('gate');idle();
+}
+var tries=0,lockedUntil=0;
+$('gateform').addEventListener('submit',function(e){
+  e.preventDefault();
+  if(Date.now()<lockedUntil){$('gateerr').textContent='Wait a minute and try again.';return}
+  if($('gatepin').value===data.pin){tries=0;openSetup();return}
+  $('gatepin').value='';$('gateerr').textContent='Not that one.';
+  if(++tries>=5){tries=0;lockedUntil=Date.now()+60000}
+});
+$('gatecancel').addEventListener('click',showFrame);
+$('cancel').addEventListener('click',function(){stopRec();draft=null;showFrame()});
 
-  $('photo').addEventListener('change',function(){
-    var f=this.files[0]; if(!f)return;
-    busy=true;$('err').textContent='Loading photo…';
-    var url=URL.createObjectURL(f), im=new Image();
-    im.onload=function(){
-      var s=Math.min(im.width,im.height), k=document.createElement('canvas');k.width=k.height=700;
-      k.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,700,700);
-      newPhoto=k.toDataURL('image/jpeg',.85);URL.revokeObjectURL(url);busy=false;$('err').textContent='';
+var busy=0;
+function shrink(file,max,square,done){
+  busy++;$('err').textContent='Loading photo…';
+  var url=URL.createObjectURL(file),im=new Image();
+  function end(msg){URL.revokeObjectURL(url);busy--;$('err').textContent=msg}
+  im.onload=function(){
+    var k=document.createElement('canvas'),sx=0,sy=0,sw=im.width,sh=im.height;
+    if(square){sw=sh=Math.min(sw,sh);sx=(im.width-sw)/2;sy=(im.height-sh)/2}
+    var r=Math.min(1,max/Math.max(sw,sh));k.width=Math.round(sw*r);k.height=Math.round(sh*r);
+    k.getContext('2d').drawImage(im,sx,sy,sw,sh,0,0,k.width,k.height);
+    done(k.toDataURL('image/jpeg',.85));end('');
+  };
+  im.onerror=function(){end("That photo didn't open. Try another one.")};
+  im.src=url;
+}
+
+var rec=null;
+function stopRec(){if(rec&&rec.state!=='inactive')rec.stop()}
+function record(p,btn,status){
+  if(rec&&rec.state==='recording'){stopRec();return}
+  if(!navigator.mediaDevices||!window.MediaRecorder){status.textContent="This iPad can't record here. It will say the name instead.";return}
+  status.textContent='Waiting for the microphone…';
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    var parts=[],r=new MediaRecorder(stream),stop;rec=r;
+    r.ondataavailable=function(e){parts.push(e.data)};
+    r.onstop=function(){
+      clearTimeout(stop);stream.getTracks().forEach(function(t){t.stop()});
+      var f=new FileReader();f.onload=function(){p.voice=f.result;status.textContent='Recorded. Tap Play to check it.'};
+      f.readAsDataURL(new Blob(parts,{type:r.mimeType}));btn.textContent='Record hello';
     };
-    im.onerror=function(){busy=false;$('err').textContent="That photo didn't open. Try another one."};
-    im.src=url;
+    r.start();btn.textContent='Stop';status.textContent='Recording (8 seconds at most)…';stop=setTimeout(function(){if(r.state==='recording')r.stop()},8000);
+  }).catch(function(){status.textContent="The microphone wasn't allowed. It will say the name instead."});
+}
+
+function field(box,label,attrs){var l=el('label',null,label),i=el('input');for(var k in attrs)i.setAttribute(k,attrs[k]);l.appendChild(i);box.appendChild(l);return i}
+function drawPeople(){
+  var box=$('people');box.textContent='';
+  draft.people.forEach(function(p,i){
+    var d=el('details'),s=el('summary');d.appendChild(s);
+    function title(){s.textContent=LOOK[i][1]+' '+p.name+(p.to?' ✓':' (needs a number)')}title();
+    var nm=field(d,'Name',{type:'text',maxlength:'20',autocomplete:'off'});nm.value=p.name;
+    nm.addEventListener('input',function(){p.name=nm.value;title()});
+    var to=field(d,'FaceTime number or email',{type:'text',inputmode:'email',autocomplete:'off',autocapitalize:'off',autocorrect:'off',spellcheck:'false'});to.value=p.to;
+    to.addEventListener('input',function(){p.to=to.value;title()});
+    var ph=field(d,p.photo?'Change photo':'Photo',{type:'file',accept:'image/*'});
+    ph.addEventListener('change',function(){if(ph.files[0])shrink(ph.files[0],700,true,function(u){p.photo=u})});
+    var status=el('p',null,p.voice?'A hello is saved.':'No hello yet. Try: "Hi Buddy, it\'s me! Tap the button to call."');
+    var r=el('button','btn','Record hello');r.type='button';r.addEventListener('click',function(){record(p,r,status)});
+    var pl=el('button','btn','Play');pl.type='button';pl.addEventListener('click',function(){say(p)});
+    d.appendChild(r);d.appendChild(pl);d.appendChild(status);box.appendChild(d);
   });
-  $('form').addEventListener('submit',function(e){
-    e.preventDefault(); if(busy)return;
-    var to=clean($('num').value), name=$('who').value.trim();
-    if(!name){$('err').textContent='Add a name.';return}
-    if(!to){$('err').textContent='Enter a 10-digit number, a number starting with +, or an email.';return}
-    var next={name:name,to:to,photo:newPhoto||data.photo||''};
-    try{localStorage.setItem(KEY,JSON.stringify(next))}
-    catch(x){$('err').textContent="This iPad wouldn't save it. Check that Private Browsing is off.";return}
-    data=next;draw();document.activeElement.blur();$('setup').className='';window.scrollTo(0,0);
+}
+function drawThumbs(){
+  var t=$('thumbs');t.textContent='';
+  draft.album.forEach(function(src,i){
+    var d=el('div'),x=el('button',null,'×');d.style.backgroundImage='url('+src+')';x.type='button';x.setAttribute('aria-label','Remove photo');
+    x.addEventListener('click',function(){draft.album.splice(i,1);drawThumbs()});d.appendChild(x);t.appendChild(d);
   });
-  draw();
+}
+function openSetup(){
+  clearTimeout(idleTimer);clearInterval(slideTimer);
+  draft=JSON.parse(JSON.stringify(data));
+  drawPeople();drawThumbs();
+  $('from').value=draft.from;$('to').value=draft.to;$('block').checked=draft.block;$('pin').value=draft.pin;$('album').value='';$('err').textContent='';
+  $('warn').hidden=!!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
+  only('setup');$('setup').scrollTop=0;
+}
+$('album').addEventListener('change',function(){
+  var files=[].slice.call(this.files),target=draft;this.value='';
+  (function next(){var f=files.shift();if(!f)return;
+    if(target.album.length>=40){$('err').textContent='40 photos is the limit.';return}
+    var before=busy;shrink(f,1600,false,function(u){target.album.push(u);drawThumbs()});
+    var w=setInterval(function(){if(busy<=before){clearInterval(w);next()}},50);
+  })();
+});
+$('form').addEventListener('submit',function(e){
+  e.preventDefault();if(busy||!draft)return;
+  if(rec&&rec.state==='recording'){$('err').textContent='Tap Stop on the recording first.';return}
+  for(var i=0;i<draft.people.length;i++){
+    var p=draft.people[i];p.name=p.name.trim()||NAMES[i];
+    if(p.to.trim()){var t=clean(p.to);if(!t){$('err').textContent='Check the number or email for '+p.name+'.';return}p.to=t}else p.to='';
+  }
+  var pin=$('pin').value;if(pin&&!/^\d{4}$/.test(pin)){$('err').textContent='The PIN needs 4 numbers.';return}
+  draft.pin=pin;draft.from=$('from').value||'08:00';draft.to=$('to').value||'18:30';draft.block=$('block').checked;
+  store(draft,function(){data=draft;draft=null;document.activeElement.blur();window.scrollTo(0,0);showFrame()},
+    function(){$('err').textContent="This iPad wouldn't save it. It may be low on space."});
+});
+
+openDB(showFrame);
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 })();
 </script>
 </body>
