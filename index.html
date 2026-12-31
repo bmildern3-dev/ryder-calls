@@ -121,7 +121,7 @@ summary{font-size:19px;font-weight:800;padding:14px 0}
   <div class="slide"></div><div class="slide"></div>
   <div id="empty">Hi there! &#127880;</div>
   <div class="news" id="news1"></div>
-  <div id="ver"><svg viewBox="0 0 150 86" role="img" aria-label="Version 9"><g fill="#fff"><circle cx="40" cy="52" r="26"/><circle cx="68" cy="36" r="32"/><circle cx="103" cy="45" r="27"/><circle cx="122" cy="59" r="19"/><rect x="24" y="52" width="102" height="28" rx="14"/></g><text x="76" y="62" text-anchor="middle">v 9</text></svg></div>
+  <div id="ver"><svg viewBox="0 0 150 86" role="img" aria-label="Version 10"><g fill="#fff"><circle cx="40" cy="52" r="26"/><circle cx="68" cy="36" r="32"/><circle cx="103" cy="45" r="27"/><circle cx="122" cy="59" r="19"/><rect x="24" y="52" width="102" height="28" rx="14"/></g><text x="76" y="62" text-anchor="middle">v 10</text></svg></div>
   <button id="whobtn" type="button" hidden>&#128266; Who's this?</button>
   <button type="button" class="toy" id="trash" aria-label="Trash truck"><svg viewBox="0 0 120 72"><rect x="4" y="12" width="72" height="44" rx="10" fill="#2f9e63"/><path d="M20 20v28M36 20v28M52 20v28" stroke="#1f7a4a" stroke-width="5" stroke-linecap="round"/><path d="M78 24h22q14 4 16 20v12H78z" fill="#f2a93b"/><rect x="84" y="29" width="18" height="16" rx="5" fill="#cdeefc"/><circle cx="92" cy="36" r="4" fill="#fff"/><circle cx="93" cy="36" r="2" fill="#17324d"/><path d="M104 50q4 4 8 0" fill="none" stroke="#17324d" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="60" r="10" fill="#22303c"/><circle cx="24" cy="60" r="4" fill="#cfd8df"/><circle cx="56" cy="60" r="10" fill="#22303c"/><circle cx="56" cy="60" r="4" fill="#cfd8df"/><circle cx="98" cy="60" r="10" fill="#22303c"/><circle cx="98" cy="60" r="4" fill="#cfd8df"/></svg></button>
   <button type="button" class="toy" id="fire" aria-label="Fire truck"><svg viewBox="0 0 120 72"><path d="M8 14h68M8 22h68M16 14v8M30 14v8M44 14v8M58 14v8M72 14v8" stroke="#8a97a3" stroke-width="3" fill="none"/><rect x="4" y="26" width="74" height="30" rx="6" fill="#d9362f"/><rect x="4" y="40" width="112" height="6" fill="#ffd166"/><path d="M78 18h24q12 6 14 22v16H78z" fill="#d9362f"/><rect x="85" y="23" width="18" height="15" rx="5" fill="#cdeefc"/><circle cx="93" cy="30" r="4" fill="#fff"/><circle cx="94" cy="30" r="2" fill="#17324d"/><rect x="88" y="10" width="10" height="8" rx="3" fill="#4aa8ff"/><circle cx="24" cy="60" r="10" fill="#22303c"/><circle cx="24" cy="60" r="4" fill="#cfd8df"/><circle cx="56" cy="60" r="10" fill="#22303c"/><circle cx="56" cy="60" r="4" fill="#cfd8df"/><circle cx="98" cy="60" r="10" fill="#22303c"/><circle cx="98" cy="60" r="4" fill="#cfd8df"/></svg></button>
@@ -182,12 +182,15 @@ summary{font-size:19px;font-weight:800;padding:14px 0}
   <label>Family key (type this into Cloudflare as FAMILY_KEY, and keep it private)<input id="svckey" type="text" readonly></label>
   <button class="btn" type="button" id="svctest">Check connection</button>
   <p id="svcmsg" role="status"></p>
+  <h2>Tell family your child is free</h2>
+  <p>These two links are for parents only. Tapping the button on that page shows relatives your child is free and alerts the ones who turned alerts on. Your child's name above is what they see.</p>
+  <div id="parentlinks"></div>
   <h2>Grown-up PIN</h2>
   <label>4 numbers (leave empty for no PIN)<input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label>
   <div class="msg" id="err" role="alert"></div>
   <button class="btn go" type="submit">Save</button>
   <button class="btn" type="button" id="cancel">Close without saving</button>
-  <p>Version 9. City names from GeoNames (CC BY 4.0).</p>
+  <p>Version 10. City names from GeoNames (CC BY 4.0).</p>
 </form></section>
 
 <script>
@@ -203,6 +206,7 @@ var minted=false;
 function upgrade(d){
   if(!d.freeKey){minted=true;d.freeKey=[1,2,3,4].map(function(){return rand(5,'abcdefghjkmnpqrstuvwxyz23456789')}).join('-')}
   d.service=d.service||'';
+  if(!d.parents){minted=true;d.parents=[{label:"Dad's",token:newToken()},{label:"Mom's",token:newToken()}]}
   d.people.forEach(function(p){if(!p.token){minted=true;p.token=newToken()}p.mapVoice=p.mapVoice||'';p.flowerVoice=p.flowerVoice||'';p.bdayVoice=p.bdayVoice||''});
   d.people.forEach(function(p,i){if(p.animal===undefined)p.animal=LOOK[i%5][1];if(!p.color)p.color=LOOK[i%5][0]});
   d.kid=d.kid||'';d.voiceName=d.voiceName||'';d.plane=d.plane||'t7';d.homePin=d.homePin||null;d.home=d.home||'';
@@ -267,9 +271,10 @@ function hash(t){
 }
 function ask(d,path,opt){opt=opt||{};opt.headers={Authorization:'Bearer '+d.freeKey};opt.credentials='omit';opt.cache='no-store';
   return fetch(d.service+path,opt).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'server');return j})})}
-function roster(d){return d.service+'|'+d.people.map(function(p){return p.token}).join()}
+function roster(d){return d.service+'|'+d.kid+'|'+d.people.concat(d.parents).map(function(p){return p.token}).join()}
 function sync(d){
-  return Promise.all(d.people.map(function(p){return hash(p.token)})).then(function(ids){return ask(d,'/api/people',{method:'PUT',body:JSON.stringify({ids:ids})})}).then(function(){synced=roster(d)});
+  var all=function(list){return Promise.all(list.map(function(p){return hash(p.token)}))};
+  return Promise.all([all(d.people),all(d.parents)]).then(function(h){return ask(d,'/api/people',{method:'PUT',body:JSON.stringify({ids:h[0],parents:h[1],kid:d.kid})})}).then(function(){synced=roster(d)});
 }
 var checking=false;
 function checkLights(){
@@ -548,10 +553,26 @@ function linkBox(d,p){
   nw.addEventListener('click',function(){p.token=newToken();i.value=draft.service+'/f/'+p.token;msg.textContent='The old link stops working when you tap Save.'});
   msg.textContent='Give it only to '+(p.name||'them')+'.';b.appendChild(sh);b.appendChild(nw);b.appendChild(msg);d.appendChild(b);
 }
+function parentBoxes(){
+  var box=$('parentlinks');box.textContent='';
+  if(!draft.service){box.appendChild(el('p',null,'Type the service address above and tap Save first.'));return}
+  draft.parents.forEach(function(p){
+    var b=el('div','linkbox');b.appendChild(el('b',null,p.label+' link'));var msg=el('p');
+    var i=el('input');i.type='text';i.readOnly=true;i.setAttribute('aria-label',p.label+' link');i.value=draft.service+'/p/'+p.token;b.appendChild(i);
+    var sh=el('button','btn','Share link'),nw=el('button','btn','Make a new link');sh.type=nw.type='button';sh.style.marginTop='10px';
+    sh.addEventListener('click',function(){
+      if(!data.parents.some(function(q){return q.token===p.token})){msg.textContent='Tap Save first, then share it.';return}
+      if(navigator.share)navigator.share({url:i.value}).catch(function(){});
+      else{i.select();try{document.execCommand('copy');msg.textContent='Copied.'}catch(e){}}
+    });
+    nw.addEventListener('click',function(){p.token=newToken();i.value=draft.service+'/p/'+p.token;msg.textContent='The old link stops working when you tap Save.'});
+    b.appendChild(sh);b.appendChild(nw);b.appendChild(msg);box.appendChild(b);
+  });
+}
 var TROUBLE={key:"The key doesn't match. Check FAMILY_KEY in Cloudflare.",'setup-key':'FAMILY_KEY is missing in Cloudflare.','setup-db':'The database is not connected. Its variable name must be DB.'};
 $('svctest').addEventListener('click',function(){
   var a=address($('svc').value),m=$('svcmsg');if(!a){m.textContent='Type the address first. It ends in workers.dev.';return}
-  m.textContent='Checking…';sync({service:a,freeKey:draft.freeKey,people:draft.people}).then(function(){m.textContent='✅ Connected. Tap Save.'}).catch(function(e){m.textContent=TROUBLE[e.message]||"Couldn't reach it. Check the address and that the code is deployed."});
+  m.textContent='Checking…';sync({service:a,freeKey:draft.freeKey,people:draft.people,parents:draft.parents,kid:$('kid').value.trim()}).then(function(){m.textContent='✅ Connected. Tap Save.'}).catch(function(e){m.textContent=TROUBLE[e.message]||"Couldn't reach it. Check the address and that the code is deployed."});
 });
 /* Grown-up corner */
 var holdTimer,c=$('corner');
@@ -682,7 +703,7 @@ function drawThumbs(){
 function openSetup(){
   clearTimeout(idleTimer);clearInterval(slideTimer);
   draft=JSON.parse(JSON.stringify(data));
-  drawPeople();drawThumbs();
+  drawPeople();drawThumbs();parentBoxes();
   $('kid').value=draft.kid;fillVoices();$('svc').value=draft.service.replace('https://','');$('svckey').value=draft.freeKey;$('svcmsg').textContent='';$('home').value=draft.home;$('planesel').value=draft.plane;picker($('homepick'),draft,'home','homePin');$('seconds').value=draft.seconds;$('back').value=draft.back;$('from').value=draft.from;$('to').value=draft.to;$('block').checked=draft.block;$('pin').value=draft.pin;$('album').value='';$('err').textContent='';
   $('warn').hidden=!!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
   only('setup');$('setup').scrollTop=0;
