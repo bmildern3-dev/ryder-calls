@@ -114,6 +114,20 @@ summary{font-size:19px;font-weight:800;padding:14px 0}
 #thumbs .move{top:auto;right:auto;bottom:-6px;left:-6px;background:#14699f}
 #thumbs button{position:absolute;top:-6px;right:-6px;width:28px;height:28px;border-radius:50%;border:0;background:#a81d1d;color:#fff;font-size:16px;font-weight:800;padding:0}
 [hidden]{display:none!important}
+/* Version 11 landing screen */
+#ver{width:74px;opacity:.85;top:16px;top:calc(env(safe-area-inset-top,0px) + 14px);left:16px;left:calc(env(safe-area-inset-left,0px) + 16px)}
+#corner{width:48px;height:48px;font-size:22px;border-width:2px;opacity:.8;top:16px;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px;right:calc(env(safe-area-inset-right,0px) + 16px)}
+.slide div{background-size:cover;background-position:center 25%}
+.night #shade{opacity:.25}
+#buddy{left:50%;transform:translateX(-50%);bottom:18px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);font-size:22px;padding:8px 22px;box-shadow:0 2px 10px rgba(0,0,0,.25);white-space:nowrap}
+#buddy b{font-size:30px}
+#whobtn{right:18px;bottom:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);min-height:60px;min-width:60px;padding:10px 20px;font-size:24px;box-shadow:0 2px 10px rgba(0,0,0,.25);white-space:nowrap}
+#trash,#fire{width:15vmin;bottom:2vmin;animation-duration:70s}#fire{animation-delay:-41s}
+#plane{width:11vmin;top:13vmin;animation-duration:55s}#raccoon{width:11vmin;top:60%;animation-duration:47s}
+#freerow{position:absolute;left:80px;right:80px;top:18px;top:calc(env(safe-area-inset-top,0px) + 16px);display:flex;justify-content:center;flex-wrap:wrap;gap:14px;pointer-events:none;z-index:2}
+.pal{display:flex;flex-direction:column;align-items:center}
+.pal i{display:block;width:13vmin;height:13vmin;min-width:72px;min-height:72px;border-radius:50%;border:5px solid #1a9a52;box-shadow:0 0 0 3px #fff,0 4px 12px rgba(0,0,0,.35);background:#fff center/cover;font-style:normal;font-size:7vmin;display:flex;align-items:center;justify-content:center}
+.pal b{margin-top:-10px;background:#14793f;color:#fff;border:2px solid #fff;border-radius:99px;padding:3px 12px;font-size:17px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -121,7 +135,8 @@ summary{font-size:19px;font-weight:800;padding:14px 0}
   <div class="slide"></div><div class="slide"></div>
   <div id="empty">Hi there! &#127880;</div>
   <div class="news" id="news1"></div>
-  <div id="ver"><svg viewBox="0 0 150 86" role="img" aria-label="Version 10"><g fill="#fff"><circle cx="40" cy="52" r="26"/><circle cx="68" cy="36" r="32"/><circle cx="103" cy="45" r="27"/><circle cx="122" cy="59" r="19"/><rect x="24" y="52" width="102" height="28" rx="14"/></g><text x="76" y="62" text-anchor="middle">v 10</text></svg></div>
+  <div id="freerow" role="status"></div>
+  <div id="ver"><svg viewBox="0 0 150 86" role="img" aria-label="Version 11"><g fill="#fff"><circle cx="40" cy="52" r="26"/><circle cx="68" cy="36" r="32"/><circle cx="103" cy="45" r="27"/><circle cx="122" cy="59" r="19"/><rect x="24" y="52" width="102" height="28" rx="14"/></g><text x="76" y="62" text-anchor="middle">v 11</text></svg></div>
   <button id="whobtn" type="button" hidden>&#128266; Who's this?</button>
   <button type="button" class="toy" id="trash" aria-label="Trash truck"><svg viewBox="0 0 120 72"><rect x="4" y="12" width="72" height="44" rx="10" fill="#2f9e63"/><path d="M20 20v28M36 20v28M52 20v28" stroke="#1f7a4a" stroke-width="5" stroke-linecap="round"/><path d="M78 24h22q14 4 16 20v12H78z" fill="#f2a93b"/><rect x="84" y="29" width="18" height="16" rx="5" fill="#cdeefc"/><circle cx="92" cy="36" r="4" fill="#fff"/><circle cx="93" cy="36" r="2" fill="#17324d"/><path d="M104 50q4 4 8 0" fill="none" stroke="#17324d" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="60" r="10" fill="#22303c"/><circle cx="24" cy="60" r="4" fill="#cfd8df"/><circle cx="56" cy="60" r="10" fill="#22303c"/><circle cx="56" cy="60" r="4" fill="#cfd8df"/><circle cx="98" cy="60" r="10" fill="#22303c"/><circle cx="98" cy="60" r="4" fill="#cfd8df"/></svg></button>
   <button type="button" class="toy" id="fire" aria-label="Fire truck"><svg viewBox="0 0 120 72"><path d="M8 14h68M8 22h68M16 14v8M30 14v8M44 14v8M58 14v8M72 14v8" stroke="#8a97a3" stroke-width="3" fill="none"/><rect x="4" y="26" width="74" height="30" rx="6" fill="#d9362f"/><rect x="4" y="40" width="112" height="6" fill="#ffd166"/><path d="M78 18h24q12 6 14 22v16H78z" fill="#d9362f"/><rect x="85" y="23" width="18" height="15" rx="5" fill="#cdeefc"/><circle cx="93" cy="30" r="4" fill="#fff"/><circle cx="94" cy="30" r="2" fill="#17324d"/><rect x="88" y="10" width="10" height="8" rx="3" fill="#4aa8ff"/><circle cx="24" cy="60" r="10" fill="#22303c"/><circle cx="24" cy="60" r="4" fill="#cfd8df"/><circle cx="56" cy="60" r="10" fill="#22303c"/><circle cx="56" cy="60" r="4" fill="#cfd8df"/><circle cx="98" cy="60" r="10" fill="#22303c"/><circle cx="98" cy="60" r="4" fill="#cfd8df"/></svg></button>
@@ -190,7 +205,7 @@ summary{font-size:19px;font-weight:800;padding:14px 0}
   <div class="msg" id="err" role="alert"></div>
   <button class="btn go" type="submit">Save</button>
   <button class="btn" type="button" id="cancel">Close without saving</button>
-  <p>Version 10. City names from GeoNames (CC BY 4.0).</p>
+  <p>Version 11. City names from GeoNames (CC BY 4.0).</p>
 </form></section>
 
 <script>
@@ -299,7 +314,7 @@ function drawCalls(){tiles=[];
     var pic=el('div','pic',p.photo?'':(p.animal||'🙂'));if(p.photo)pic.style.backgroundImage='url('+p.photo+')';
     a.appendChild(pic);a.appendChild(el('div','name',p.name));
     if(p.photo&&p.animal)a.appendChild(el('span','badge',p.animal));
-    a.appendChild(el('span','sky',n?'🌙':'☀️'));
+    a.appendChild(el('span','sky',theirSky(p)||(n?'🌙':'☀️')));
     a.addEventListener('click',function(e){
       a.classList.remove('tap');void a.offsetWidth;a.classList.add('tap');
       if(blocked){e.preventDefault();play('',p.name+' is sleeping. Try tomorrow!');return}
@@ -330,7 +345,7 @@ function news(){
   var b=data.people.filter(isBirthday)[0],v=data.people.filter(function(p){return sleeps(p)>=0}).sort(function(x,y){return sleeps(x)-sleeps(y)})[0];
   ['news1','news2'].forEach(function(id){
     var box=$(id);box.textContent='';
-    var f=id==='news1'&&!night()?data.people.filter(isFree).map(function(p){return p.name}):[];
+    var f=[];
     if(!b&&!v&&!f.length)return;
     var card=el('span');
     if(f.length)card.appendChild(document.createTextNode('🟢 '+(f.length>2?f.length+' people are':f.join(' and ')+(f.length>1?' are':' is'))+' free to talk!'));
@@ -339,6 +354,24 @@ function news(){
       var t=el('span','track'),home=el('b',null,'🏠'),plane=el('b',null,'✈️');home.style.right='0';plane.style.left=(Math.min(n,30)/30*-80+80)+'%';t.appendChild(plane);t.appendChild(home);card.appendChild(t)}
     box.appendChild(card);
   });
+  freeFaces();
+}
+/* Faces of anyone free, on the picture screen. A tap goes to the call screen like any other tap. */
+function freeFaces(){
+  var row=$('freerow'),list=data.people.filter(isFree),key=list.map(function(p){return p.token+p.name}).join();
+  var n=$('news1'),top=n.firstChild?(n.offsetTop+n.offsetHeight+14)+'px':'';row.style.top=top;
+  if(row.getAttribute('data-key')===key)return;row.setAttribute('data-key',key);row.textContent='';
+  list.forEach(function(p){var d=el('span','pal'),face=el('i',null,p.photo?'':(p.animal||'🙂'));if(p.photo)face.style.backgroundImage='url('+p.photo+')';
+    d.appendChild(face);d.appendChild(el('b',null,p.name+' is free!'));row.appendChild(d)});
+}
+/* Sun or moon where they live. Blank until their state is set. */
+function theirSky(p){
+  var s=p&&p.state&&place(p.state);if(!s)return '';
+  try{var h=+new Intl.DateTimeFormat('en-US',{timeZone:ZONES[s[3]],hour:'numeric',hourCycle:'h23'}).format(new Date());return h>=7&&h<19?'☀️':'🌙'}catch(e){return ''}
+}
+function whoLabel(pic){
+  var p=data.people.filter(function(q){return q.name.toLowerCase()===(pic.who||'').trim().toLowerCase()})[0],sky=theirSky(p);
+  return '🔊 '+(pic.who||"Who's this?")+(sky?' '+sky:'');
 }
 function flower(p){if(!p.last)return '🌱';var days=(Date.now()-new Date(p.last))/86400000;return days<4?'🌻':days<11?'🌷':'🌱'}
 function showGarden(){
@@ -501,7 +534,7 @@ function nextSlide(){
   $('empty').hidden=list.length>0;
   $('whobtn').hidden=true;
   if(!list.length){s[0].classList.remove('show');s[1].classList.remove('show');return}
-  var pic=list[order++%list.length],src='url('+pic.src+')';showing=pic;$('whobtn').hidden=!(pic.who||pic.voice);layer=1-layer;
+  var pic=list[order++%list.length],src='url('+pic.src+')';showing=pic;$('whobtn').hidden=!(pic.who||pic.voice);$('whobtn').textContent=whoLabel(pic);layer=1-layer;
   var on=s[layer];on.textContent='';var bg=el('i'),fg=el('div');bg.style.backgroundImage=src;fg.style.backgroundImage=src;
   on.appendChild(bg);on.appendChild(fg);on.classList.add('show');s[1-layer].classList.remove('show');
 }
