@@ -73,8 +73,12 @@ body{font-family:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",-apple-syst
 .toy.go svg{animation:hop .5s ease-out 2}
 @keyframes hop{50%{transform:translateY(-3vmin) rotate(-4deg)}}
 @media (prefers-reduced-motion:reduce){#trash,#fire,#plane,#raccoon,.toy.go svg{animation:none}#trash{left:8%}#fire{left:58%}#plane{left:12%}#raccoon{left:-4vmin}}
-#ver{position:absolute;bottom:0;left:50%;width:120px;margin-left:-60px;height:70px;border:0;background:none;font:inherit;font-size:16px;font-weight:800;color:transparent;z-index:2}
-#ver.show{color:#17324d;background:#fff;border-radius:16px 16px 0 0}
+#ver{position:absolute;top:18px;top:calc(env(safe-area-inset-top,0px) + 16px);left:22px;left:calc(env(safe-area-inset-left,0px) + 22px);width:150px;pointer-events:none;z-index:2;line-height:0;filter:drop-shadow(0 4px 4px rgba(20,60,90,.25));animation:float 7s ease-in-out infinite}
+#ver svg{width:100%;height:auto;display:block}
+#ver text{font-family:"Chalkboard SE","Marker Felt",ui-rounded,"SF Pro Rounded",sans-serif;font-size:28px;font-weight:700;fill:#fff;stroke:#4a9fd0;stroke-width:5;stroke-linejoin:round;paint-order:stroke}
+@keyframes float{50%{transform:translate(6px,4px)}}
+#news1{left:185px}
+@media (prefers-reduced-motion:reduce){#ver{animation:none}}
 #setup,#gate{background:#f4f9fc;overflow:auto;-webkit-overflow-scrolling:touch;padding:48px 20px;z-index:9}
 .wrap{max-width:560px;margin:0 auto}
 h1{font-size:26px;margin:0 0 6px}h2{font-size:21px;margin:30px 0 8px}p{font-size:16px;line-height:1.4;margin:0 0 14px}
@@ -98,7 +102,7 @@ summary{font-size:19px;font-weight:800;padding:14px 0}
   <div class="slide"></div><div class="slide"></div>
   <div id="empty">Hi there! &#127880;</div>
   <div class="news" id="news1"></div>
-  <button id="ver" type="button" aria-label="Version"></button>
+  <div id="ver"><svg viewBox="0 0 150 86" role="img" aria-label="Version 7"><g fill="#fff"><circle cx="40" cy="52" r="26"/><circle cx="68" cy="36" r="32"/><circle cx="103" cy="45" r="27"/><circle cx="122" cy="59" r="19"/><rect x="24" y="52" width="102" height="28" rx="14"/></g><text x="76" y="62" text-anchor="middle">v 7</text></svg></div>
   <button id="whobtn" type="button" hidden>&#128266; Who's this?</button>
   <button type="button" class="toy" id="trash" aria-label="Trash truck"><svg viewBox="0 0 120 72"><rect x="4" y="12" width="72" height="44" rx="10" fill="#2f9e63"/><path d="M20 20v28M36 20v28M52 20v28" stroke="#1f7a4a" stroke-width="5" stroke-linecap="round"/><path d="M78 24h22q14 4 16 20v12H78z" fill="#f2a93b"/><rect x="84" y="29" width="18" height="16" rx="5" fill="#cdeefc"/><circle cx="92" cy="36" r="4" fill="#fff"/><circle cx="93" cy="36" r="2" fill="#17324d"/><path d="M104 50q4 4 8 0" fill="none" stroke="#17324d" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="60" r="10" fill="#22303c"/><circle cx="24" cy="60" r="4" fill="#cfd8df"/><circle cx="56" cy="60" r="10" fill="#22303c"/><circle cx="56" cy="60" r="4" fill="#cfd8df"/><circle cx="98" cy="60" r="10" fill="#22303c"/><circle cx="98" cy="60" r="4" fill="#cfd8df"/></svg></button>
   <button type="button" class="toy" id="fire" aria-label="Fire truck"><svg viewBox="0 0 120 72"><path d="M8 14h68M8 22h68M16 14v8M30 14v8M44 14v8M58 14v8M72 14v8" stroke="#8a97a3" stroke-width="3" fill="none"/><rect x="4" y="26" width="74" height="30" rx="6" fill="#d9362f"/><rect x="4" y="40" width="112" height="6" fill="#ffd166"/><path d="M78 18h24q12 6 14 22v16H78z" fill="#d9362f"/><rect x="85" y="23" width="18" height="15" rx="5" fill="#cdeefc"/><circle cx="93" cy="30" r="4" fill="#fff"/><circle cx="94" cy="30" r="2" fill="#17324d"/><rect x="88" y="10" width="10" height="8" rx="3" fill="#4aa8ff"/><circle cx="24" cy="60" r="10" fill="#22303c"/><circle cx="24" cy="60" r="4" fill="#cfd8df"/><circle cx="56" cy="60" r="10" fill="#22303c"/><circle cx="56" cy="60" r="4" fill="#cfd8df"/><circle cx="98" cy="60" r="10" fill="#22303c"/><circle cx="98" cy="60" r="4" fill="#cfd8df"/></svg></button>
@@ -151,7 +155,7 @@ summary{font-size:19px;font-weight:800;padding:14px 0}
   <div class="msg" id="err" role="alert"></div>
   <button class="btn go" type="submit">Save</button>
   <button class="btn" type="button" id="cancel">Close without saving</button>
-  <p>Version 6</p>
+  <p>Version 7</p>
 </form></section>
 
 <script>
@@ -404,7 +408,7 @@ $('update').addEventListener('click',function(){this.textContent='Updating…';s
 $('whobtn').addEventListener('click',function(e){e.stopPropagation();speak("That's "+showing+'!')});
 ['map','garden'].forEach(function(id){$(id).querySelector('.round').addEventListener('click',showCalls)});
 /* Buddies: tap for a sound. They never wake the screen or place a call. */
-var VERSION='Version 6',audio,verTimer;
+var audio;
 function beep(notes,type){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume();var t=audio.currentTime;
   notes.forEach(function(n){var o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.setValueAtTime(n[0],t);o.frequency.linearRampToValueAtTime(n[1],t+n[2]);
     g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+n[2]);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+n[2]);t+=n[2]+.04})}catch(e){}}
@@ -412,7 +416,6 @@ var SOUNDS={trash:[[[180,170,.25],[180,170,.45]],'square'],fire:[[[600,900,.4],[
   plane:[[[300,900,.8]],'sine'],raccoon:[[[700,1000,.12],[900,1200,.12],[700,500,.2]],'triangle']};
 Object.keys(SOUNDS).forEach(function(id){$(id).addEventListener('click',function(e){
   e.stopPropagation();var b=$(id);b.classList.remove('go');void b.offsetWidth;b.classList.add('go');beep(SOUNDS[id][0],SOUNDS[id][1])})});
-$('ver').addEventListener('click',function(e){e.stopPropagation();var v=$('ver');v.textContent=VERSION;v.className='show';clearTimeout(verTimer);verTimer=setTimeout(function(){v.className='';v.textContent=''},4000)});
 /* Grown-up corner */
 var holdTimer,c=$('corner');
 function down(e){e.preventDefault();clearTimeout(holdTimer);c.className='hold';holdTimer=setTimeout(function(){c.className='';grown()},1200)}
