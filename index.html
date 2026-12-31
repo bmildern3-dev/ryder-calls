@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Call Family</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Call Family">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",-apple-system,sans-serif;color:#17324d;
+  background:#8fd3f4;background:linear-gradient(#6ec3f0,#c9ecfb 70%);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.hill{position:fixed;left:-20%;width:140%;height:46vh;border-radius:50%;bottom:-26vh;background:#6cc26a}
+.hill.b{left:30%;width:110%;bottom:-23vh;background:#8ad67c}
+#home{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center}
+#tile{display:block;width:62vmin;padding:2.2vmin;background:#fff;border-radius:9vmin;text-align:center;text-decoration:none;color:inherit;
+  box-shadow:0 1.6vmin 0 #e58a1f,0 3vmin 5vmin rgba(20,60,90,.25);animation:bob 4s ease-in-out infinite}
+#tile.tap{animation:pop .35s ease-out}
+#face{width:100%;padding-top:100%;border-radius:7vmin;background:#ffd166 center/cover no-repeat;position:relative;overflow:hidden}
+#face svg{position:absolute;top:0;left:0;width:100%;height:100%}
+#name{font-size:7vmin;font-weight:800;line-height:1.1;padding:2vmin 1vmin 1vmin;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@keyframes bob{50%{transform:translateY(-1.4vmin)}}
+@keyframes pop{40%{transform:scale(1.08) rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){#tile,#tile.tap{animation:none}}
+#corner{position:fixed;top:0;right:0;width:110px;height:110px;border:0;background:none;padding:0;touch-action:none}
+#corner span{position:absolute;top:38px;right:28px;width:16px;height:16px;border-radius:50%;background:#fff;opacity:.6;transition:transform 3s linear}
+#corner.hold span{transform:scale(3)}
+#setup{position:fixed;top:0;right:0;bottom:0;left:0;background:#f4f9fc;overflow:auto;-webkit-overflow-scrolling:touch;display:none;padding:48px 24px}
+#setup.on{display:block}
+form{max-width:480px;margin:0 auto}
+h1{font-size:28px;margin:0 0 6px}p{font-size:17px;line-height:1.4;margin:0 0 20px}
+label{display:block;font-size:17px;font-weight:700;margin:0 0 18px}
+input{display:block;width:100%;font:inherit;font-weight:400;font-size:19px;margin-top:6px;padding:13px;border:2px solid #9bb6c9;border-radius:12px;background:#fff;color:inherit;-webkit-user-select:text;user-select:text}
+button.go{width:100%;font:inherit;font-size:20px;font-weight:800;color:#fff;background:#14699f;border:0;border-radius:14px;padding:16px}
+#err{color:#a81d1d;font-weight:700;min-height:24px;margin:12px 0}
+.box{border-top:2px solid #d3e1ea;margin-top:12px;padding-top:20px}
+.box a{display:block;font-size:18px;font-weight:700;color:#14699f;padding:12px 0}
+#warn{background:#fff1cc;border-radius:12px;padding:14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="hill"></div><div class="hill b"></div>
+<main id="home">
+  <a id="tile" href="#"><div id="face"><svg id="blank" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="30" fill="#fff"/><circle cx="40" cy="45" r="4" fill="#17324d"/><circle cx="60" cy="45" r="4" fill="#17324d"/><path d="M37 57q13 14 26 0" fill="none" stroke="#17324d" stroke-width="4" stroke-linecap="round"/></svg></div><div id="name">Set me up</div></a>
+</main>
+<button id="corner" aria-label="Grown-ups: hold for 3 seconds"><span></span></button>
+
+<section id="setup"><form id="form" novalidate>
+  <h1>Grown-up setup</h1>
+  <p>This is saved only on this iPad.</p>
+  <p id="warn" hidden>You're in Safari. Add this page to the Home Screen and open it from there <b>before</b> filling this in. The Home Screen app doesn't share what you type here.</p>
+  <label>Photo<input id="photo" type="file" accept="image/*"></label>
+  <label>Name<input id="who" type="text" maxlength="20" autocomplete="off"></label>
+  <label>FaceTime number or email<input id="num" type="text" inputmode="email" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+  <div id="err" role="alert"></div>
+  <button class="go" type="submit">Save</button>
+  <div class="box" id="tests" hidden>
+    <h1>If the square doesn't call</h1>
+    <p>Try these other ways and note which one works.</p>
+    <a id="t1">Way 2: short FaceTime link</a>
+    <a id="t2">Way 3: FaceTime audio</a>
+    <p id="last"></p>
+  </div>
+</form></section>
+
+<script>
+(function(){
+  var KEY='callfamily.v1', $=function(i){return document.getElementById(i)};
+  var data={}, newPhoto=null, busy=false;
+  try{data=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+
+  // Returns a dialable address, or '' if it doesn't look like one.
+  function clean(v){
+    v=v.trim();
+    if(v.indexOf('@')>0) return /^[^\s@\/?#]+@[^\s@\/?#]+\.[^\s@\/?#]+$/.test(v)?v:'';
+    var plus=v.charAt(0)==='+', d=v.replace(/\D/g,'');
+    if(plus) return d.length>=8?'+'+d:'';
+    if(d.length===10) return '+1'+d;
+    if(d.length===11&&d.charAt(0)==='1') return '+'+d;
+    return '';
+  }
+  function draw(){
+    $('name').textContent=data.name||'Set me up';
+    $('face').style.backgroundImage=data.photo?'url('+data.photo+')':'';
+    $('blank').style.display=data.photo?'none':'';
+    $('tile').href=data.to?'facetime://'+data.to:'#';
+    $('tile').setAttribute('aria-label',data.to?'FaceTime '+data.name:'Set me up');
+    $('tests').hidden=!data.to;
+    if(data.to){$('t1').href='facetime:'+data.to;$('t2').href='facetime-audio://'+data.to}
+  }
+  function open(){
+    $('who').value=data.name||'';$('num').value=data.to||'';$('photo').value='';newPhoto=null;$('err').textContent='';
+    $('warn').hidden=!!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
+    $('setup').className='on';
+  }
+
+  $('tile').addEventListener('click',function(e){
+    if(!data.to){e.preventDefault();open();return}
+    var t=$('tile');t.className='';void t.offsetWidth;t.className='tap';
+    watch();
+  });
+  $('t1').addEventListener('click',watch);$('t2').addEventListener('click',watch);
+
+  // Notes whether the iPad left this page after a tap, to help testing.
+  function watch(){
+    $('last').textContent='Last tap: the iPad stayed on this page.';
+    function left(){$('last').textContent='Last tap: the iPad switched away or showed a message.'}
+    window.addEventListener('blur',left);document.addEventListener('visibilitychange',left);
+    setTimeout(function(){window.removeEventListener('blur',left);document.removeEventListener('visibilitychange',left)},5000);
+  }
+
+  var timer, c=$('corner');
+  function down(e){e.preventDefault();clearTimeout(timer);c.className='hold';timer=setTimeout(function(){c.className='';open()},3000)}
+  function up(){clearTimeout(timer);c.className=''}
+  c.addEventListener('touchstart',down,{passive:false});c.addEventListener('mousedown',down);
+  ['touchend','touchcancel','mouseup','mouseleave'].forEach(function(n){c.addEventListener(n,up)});
+  document.addEventListener('contextmenu',function(e){e.preventDefault()});
+
+  $('photo').addEventListener('change',function(){
+    var f=this.files[0]; if(!f)return;
+    busy=true;$('err').textContent='Loading photo…';
+    var url=URL.createObjectURL(f), im=new Image();
+    im.onload=function(){
+      var s=Math.min(im.width,im.height), k=document.createElement('canvas');k.width=k.height=700;
+      k.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,700,700);
+      newPhoto=k.toDataURL('image/jpeg',.85);URL.revokeObjectURL(url);busy=false;$('err').textContent='';
+    };
+    im.onerror=function(){busy=false;$('err').textContent="That photo didn't open. Try another one."};
+    im.src=url;
+  });
+  $('form').addEventListener('submit',function(e){
+    e.preventDefault(); if(busy)return;
+    var to=clean($('num').value), name=$('who').value.trim();
+    if(!name){$('err').textContent='Add a name.';return}
+    if(!to){$('err').textContent='Enter a 10-digit number, a number starting with +, or an email.';return}
+    var next={name:name,to:to,photo:newPhoto||data.photo||''};
+    try{localStorage.setItem(KEY,JSON.stringify(next))}
+    catch(x){$('err').textContent="This iPad wouldn't save it. Check that Private Browsing is off.";return}
+    data=next;draw();document.activeElement.blur();$('setup').className='';window.scrollTo(0,0);
+  });
+  draw();
+})();
+</script>
+</body>
+</html>
